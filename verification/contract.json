@@ -1,0 +1,8 @@
+{
+  "scope": "原生应用菜单栏绑定器，按窗口存活态与顶层菜单数量上限原子替换菜单栏并递增代际版本号。",
+  "domain": "窗口存活态、顶层菜单数与最大槽位组合共 40 组菜单栏设置验证。",
+  "mutant": [
+    "    if item_count <= 0 || item_count > bar.max_top {",
+    "    if item_count < 0 || item_count > bar.max_top + 20 {"
+  ]
+}
