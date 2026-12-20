@@ -1,7 +1,7 @@
 namespace desktop_menubar;
 
 import std;
-import .internal.core;
+import .internal.desktop_menubar_core;
 
 struct MenuBar {
     window_open: bool = true,
@@ -32,6 +32,6 @@ fn set_menu(bar: MenuBar&, item_count: i64) -> MenuBarResult {
         return MenuBarResult { ok: false, rc: 2, gen: bar.gen, top_count: bar.top_count };
     }
     bar.top_count = item_count;
-    bar.gen = core::next_gen(bar.gen);
+    bar.gen = desktop_menubar_core::next_gen(bar.gen);
     return MenuBarResult { ok: true, rc: 0, gen: bar.gen, top_count: bar.top_count };
 }
