@@ -13,5 +13,9 @@ fn main() {
     mb.window_open = false;
     let cl = desktop_menubar::set_menu(mb, 2);
     assert(!cl.ok && cl.rc == 1);
+    assert(desktop_menubar::menubar_diagnostic(0) == "ok");
+    assert(desktop_menubar::menubar_diagnostic(1) == "window_closed");
+    assert(desktop_menubar::menubar_diagnostic(2) == "invalid_menubar_item_count");
+    assert(desktop_menubar::menubar_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
