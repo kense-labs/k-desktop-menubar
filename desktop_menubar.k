@@ -17,14 +17,14 @@ struct MenuBarResult {
     top_count: i64  = 0,
 }
 
-fn menubar_diagnostic(rc: i64) -> const u8[:] {
+inline fn menubar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "window_closed"; }
     if rc == 2 { return "invalid_menubar_item_count"; }
     return "unknown_error";
 }
 
-fn set_menu(bar: MenuBar&, item_count: i64) -> MenuBarResult {
+inline fn set_menu(bar: MenuBar&, item_count: i64) -> MenuBarResult {
     if !bar.window_open {
         return MenuBarResult { ok: false, rc: 1, gen: bar.gen, top_count: bar.top_count };
     }
